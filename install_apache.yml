@@ -20,10 +20,27 @@
       state: latest
     when: ansible_distribution == "Ubuntu"
 
-  - name: install apache and php on Fedora with raw
-    ansible.builtin.raw: dnf5 install -y httpd php
+#  - name: install apache and php on Fedora with raw
+#    ansible.builtin.raw: dnf5 install -y httpd php
+#    when: ansible_distribution == "Fedora"
+
+#  - name: start and enable apache on Fedora
+#    ansible.builtin.raw: systemctl enable --now httpd
+#    when: ansible_distribution == "Fedora"
+
+  - name: update repository index
+    ansible.builtin.dnf:
+      update_cache: yes
     when: ansible_distribution == "Fedora"
 
-  - name: start and enable apache on Fedora
-    ansible.builtin.raw: systemctl enable --now httpd
+  - name: install apache2 package
+    ansible.builtin.dnf:
+      name: httpd
+      state: latest
+    when: ansible_distribution == "Fedora"
+
+  - name: install support for php
+    ansible.builtin.dnf:
+      name: php
+      state: latest
     when: ansible_distribution == "Fedora"
